@@ -1,0 +1,47 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+python/
+
+# Secrets and Environment Variables
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Reference folder (User requested)
+reference/
+
+# Python caching and byte-code
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+*.sqlite3
+data/*.sqlite3
+
+# Node.js
+node_modules/
+dist/
+build/
