@@ -263,6 +263,12 @@ async def seed_users(db: Session = Depends(get_db)):
         # Check if user exists
         db_user = db.query(UserModel).filter(UserModel.id == mock_user.id).first()
         if not db_user:
+            new_user = UserModel(
+                id=mock_user.id,
+                email=mock_user.email,
+                full_name=mock_user.name,
+                role=mock_user.role
+            )
             db.add(new_user)
             db.commit()
             db.refresh(new_user)
