@@ -19,8 +19,8 @@ app = FastAPI(title="Kraken Intent Network")
 # CORS Configuration
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "").split(",")
 origins = [
-    "http://159.65.74.205",
-    "http://159.65.74.205:3000",
+    "http://165.22.150.89",
+    "http://165.22.150.89:3000",
     "http://123.45.67.89", # Example placeholder
 ]
 if allowed_origins:

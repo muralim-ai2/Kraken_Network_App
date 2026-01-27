@@ -1,7 +1,18 @@
 import axios from 'axios';
 
+// Dynamically determine the API base URL
+const getBaseURL = () => {
+    if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL;
+    // On production server, use the current IP/Domain but target port 8000
+    const hostname = window.location.hostname;
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+        return 'http://127.0.0.1:8000/api';
+    }
+    return `http://${hostname}:8000/api`;
+};
+
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://159.65.74.205:8000/api',
+    baseURL: getBaseURL(),
     headers: {
         'Content-Type': 'application/json',
     },

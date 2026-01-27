@@ -130,7 +130,33 @@ const LoginPage = () => {
             </form>
           </div>
 
-          {/* Mock users hidden for Alpha release */}
+          <div className="relative my-4">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-gray-700"></span>
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-gray-900 px-2 text-gray-500">Or Demo Login</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2">
+            {mockUsers.map(user => (
+              <button
+                key={user.id}
+                onClick={() => handleLogin(user.id)}
+                disabled={isLoading}
+                className="flex items-center p-3 rounded-lg border border-gray-700 hover:bg-gray-800 transition-colors text-left"
+              >
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold mr-3 bg-${user.avatar_color}-500/20 text-${user.avatar_color}-500`}>
+                  {user.name.charAt(0)}
+                </div>
+                <div>
+                  <div className="text-gray-200 text-sm font-medium">{user.name}</div>
+                  <div className="text-gray-500 text-xs">{user.email}</div>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
         <p className="mt-4 text-xs text-gray-600">
           Mock authentication for MVP
