@@ -17,14 +17,20 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(title="Kraken Intent Network")
 
 # CORS Configuration
-allowed_origins = os.getenv("ALLOWED_ORIGINS", "").split(",")
-origins = [
-    "http://165.22.150.89",
-    "http://165.22.150.89:3000",
-    "http://123.45.67.89", # Example placeholder
-]
-if allowed_origins:
-    origins.extend([o.strip() for o in allowed_origins if o.strip()])
+allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "").split(",")
+origins = []
+if not allowed_origins_env or allowed_origins_env == [""]:
+    origins = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://165.22.150.89",
+        "http://165.22.150.89:3000",
+        "http://kraken-alpha.165.22.150.89.sslip.io",
+        "http://123.45.67.89", # Example placeholder
+    ]
+else:
+    origins.extend([o.strip() for o in allowed_origins_env if o.strip()])
+
 
 app.add_middleware(
     CORSMiddleware,
