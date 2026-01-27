@@ -162,8 +162,7 @@ async def signup(request: SignupRequest, db: Session = Depends(get_db)):
         email=request.email,
         full_name=request.name,
         hashed_password=get_password_hash(request.password),
-        role=UserRole.USER.value,
-        avatar_color="blue" # Default
+        role=UserRole.USER.value
     )
     
     db.add(new_user)
@@ -255,33 +254,31 @@ async def read_users_me(current_user: User = Depends(get_current_user)):
 @router.post("/seed")
 async def seed_users(db: Session = Depends(get_db)):
     """
-    Seed the database with mock users.
+    Seed the database with mock users and ensure profiles exist.
     """
-    from backend.models.user import User as UserModel
-    
+    from backend.models.user import UserProfile
+
+    results = []
     for mock_user in MOCK_USERS:
-        # Check if user exists
-        db_user = db.query(UserModel).filter(UserModel.id == mock_user.id).first()
-        if not db_user:
-            new_user = UserModel(
+        # 1. Ensure User exists
+        user = db.query(UserModel).filter(UserModel.id == mock_user.id).first()
+        if not user:
+            user = UserModel(
                 id=mock_user.id,
                 email=mock_user.email,
                 full_name=mock_user.name,
                 role=mock_user.role
             )
-            db.add(new_user)
+            db.add(user)
             db.commit()
-            db.refresh(new_user)
-            
-            # Seed profile for mock user
-            from backend.models.user import UserProfile
-            if not new_user.profile:
-                new_profile = UserProfile(user_id=new_user.id)
-                db.add(new_profile)
+            db.refresh(user)
+            results.append(f"Created user {user.email}")
+        
+        # 2. Ensure Profile exists
+        if not user.profile:
+            new_profile = UserProfile(user_id=user.id)
+            db.add(new_profile)
+            db.commit()
+            results.append(f"Created profile for {user.email}")
     
-    try:
-        db.commit()
-        return {"status": "seeded"}
-    except Exception as e:
-        db.rollback()
-        raise HTTPException(status_code=500, detail=str(e))
+    return {"status": "success", "actions": results}
