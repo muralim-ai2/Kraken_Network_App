@@ -12,6 +12,7 @@ services:
       - DATABASE_URL=sqlite:///./data/intent_network.db
       - SECRET_KEY=${SECRET_KEY:-prod-secret-key-change-me}
       - ENVIRONMENT=production
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
     volumes:
       - backend_data:/app/data
     command: uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4

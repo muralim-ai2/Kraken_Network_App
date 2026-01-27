@@ -51,7 +51,6 @@ const HomePage = () => {
           <Link to="/history" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">
             History
           </Link>
-          <DevUserSwitcher /> {/* Added DevUserSwitcher */}
           <button
             onClick={logout}
             className="text-sm text-gray-500 hover:text-white transition-colors"
@@ -65,6 +64,17 @@ const HomePage = () => {
         <LearningStats />
         <Inbox />
         <SignalInput onSignalCreated={handleSignalCreated} />
+
+        {/* Alpha Feature: Who's Online */}
+        <div className="mt-8 p-4 bg-blue-900/10 border border-blue-900/30 rounded-xl">
+          <h3 className="text-sm font-semibold text-blue-400 mb-2 flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            Active Intents Nearby
+          </h3>
+          <p className="text-xs text-gray-500">
+            {user?.name}, you are currently broadcasting your intent. 2 others are nearby.
+          </p>
+        </div>
 
         <div className="space-y-4 mt-12">
           <h2 className="text-lg font-medium text-gray-400 mb-6">Signal Surface</h2>

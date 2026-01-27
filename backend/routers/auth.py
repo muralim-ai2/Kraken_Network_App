@@ -170,6 +170,12 @@ async def signup(request: SignupRequest, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(new_user)
     
+    # Create profile for new user
+    from backend.models.user import UserProfile
+    new_profile = UserProfile(user_id=new_user.id)
+    db.add(new_profile)
+    db.commit()
+    
     return {
         "access_token": str(new_user.id),
         "token_type": "bearer",
@@ -257,13 +263,15 @@ async def seed_users(db: Session = Depends(get_db)):
         # Check if user exists
         db_user = db.query(UserModel).filter(UserModel.id == mock_user.id).first()
         if not db_user:
-            new_user = UserModel(
-                id=mock_user.id,
-                email=mock_user.email,
-                full_name=mock_user.name,
-                role=mock_user.role
-            )
             db.add(new_user)
+            db.commit()
+            db.refresh(new_user)
+            
+            # Seed profile for mock user
+            from backend.models.user import UserProfile
+            if not new_user.profile:
+                new_profile = UserProfile(user_id=new_user.id)
+                db.add(new_profile)
     
     try:
         db.commit()

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MessageSquare, Send, CheckCircle, XCircle, Clock } from 'lucide-react';
 import api from '../services/api';
 import Toast from './Toast';
@@ -8,6 +9,7 @@ const Inbox = () => {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [toast, setToast] = useState(null);
+    const navigate = useNavigate();
 
     const fetchInbox = async () => {
         setLoading(true);
@@ -128,7 +130,7 @@ const Inbox = () => {
 
                                 {activeTab === 'received' && item.status === 'accepted' && (
                                     <button
-                                        onClick={() => window.location.href = `/workspace/${item.signal_id}`}
+                                        onClick={() => navigate(`/workspace/${item.signal_id}`)}
                                         className="flex items-center gap-1.5 px-3 py-1.5 bg-green-600 hover:bg-green-500 text-white text-xs font-medium rounded transition-colors"
                                     >
                                         <MessageSquare size={14} />
@@ -139,7 +141,7 @@ const Inbox = () => {
                                 {/* Actions for Sent Tab */}
                                 {activeTab === 'sent' && item.status === 'accepted' && (
                                     <button
-                                        onClick={() => window.location.href = `/workspace/${item.signal_id}`}
+                                        onClick={() => navigate(`/workspace/${item.signal_id}`)}
                                         className="flex items-center gap-1.5 px-3 py-1.5 bg-green-600 hover:bg-green-500 text-white text-xs font-medium rounded transition-colors"
                                     >
                                         <MessageSquare size={14} />
