@@ -10,7 +10,10 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install Python packages
+# Copy requirements and install Python packages
 COPY requirements.txt .
+# Install CPU-only torch first to save space (avoids pulling 2GB+ CUDA wheels)
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Download sentence-transformers model at build time
